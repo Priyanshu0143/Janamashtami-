@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री कृष्ण जन्माष्टमी</title>
+    
+    <!-- विज्ञापन का कोड -->
+    <script type='text/javascript' src='//pl27365575.profitableratecpm.com/7f/c8/9c/7fc89c80b1cf4541bd80cdf9ab514f17.js'></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            text-align: center;
+        }
+
+        .sparkle {
+            position: absolute; width: 5px; height: 5px;
+            background: #E0E0E0; border-radius: 50%;
+            box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ADD8E6, 0 0 20px #ADD8E6;
+            animation: twinkle 5s linear infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1.2); }
+            50% { opacity: 0.3; transform: scale(0.6); }
+        }
+
+        h1, .sub-heading {
+            color: #87CEEB;
+            text-shadow: 
+                -1px -1px 0 #000, 1px -1px 0 #000,
+                -1px 1px 0 #000, 1px 1px 0 #000,
+                -2px -2px 5px rgba(135, 206, 235, 0.7),
+                2px 2px 5px rgba(135, 206, 235, 0.7);
+            position: relative; z-index: 10;
+        }
+        h1 { margin-top: 40px; margin-bottom: 10px; font-size: 3em; font-weight: bold; }
+        .sub-heading { font-size: 1.8em; font-weight: bold; }
+
+        .kanha-gif {
+            margin-top: 20px; max-width: 80%; height: auto;
+            border-radius: 15px; box-shadow: 0 0 20px #87CEEB;
+            position: relative; z-index: 10;
+        }
+
+        .sender-name {
+            margin-top: 25px; font-size: 2.2em; font-weight: bold;
+            color: #FFD700;
+            text-shadow: 
+                -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000,
+                0 0 5px #fff, 0 0 10px #FFD700, 0 0 15px #FFD700;
+            position: relative; z-index: 10;
+        }
+
+        #userInputSection { margin-top: 30px; }
+
+        #nameInput {
+            padding: 10px; font-size: 1.2em; border-radius: 5px;
+            border: 2px solid #87CEEB;
+            position: relative; z-index: 10;
+        }
+
+        .whatsapp-share-button {
+            display: inline-block; margin-top: 20px; margin-bottom: 40px;
+            padding: 10px 20px; background-color: #25D366;
+            color: white; border-radius: 25px;
+            text-decoration: none; font-size: 1.2em; font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative; z-index: 10;
+        }
+        .whatsapp-share-button img { width: 30px; vertical-align: middle; margin-right: 10px; }
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" src="kanha.mp3" loop></audio>
+    <div id="sparkles-container"></div>
+
+    <h1>श्री कृष्ण जन्माष्टमी की हार्दिक शुभकामनाएँ</h1>
+    <p class="sub-heading">कान्हा जी की कृपा आपके साथ बनी रहे 🩵✨</p>
+
+    <img src="kanha.gif" alt="Kanha GIF" class="kanha-gif">
+
+    <div id="sender-container"></div>
+
+    <div id="userInputSection">
+        <div>
+            <!-- नया: onfocus इवेंट जोड़ा गया -->
+            <input type="text" id="nameInput" placeholder="यहाँ अपना नाम लिखें" onfocus="prepareForNewSender()">
+        </div>
+        <!-- नया: बटन को एक आईडी दी गई -->
+        <a href="javascript:void(0)" id="whatsappButton" onclick="shareOnWhatsApp()" class="whatsapp-share-button">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+            WhatsApp पर शेयर करें
+        </a>
+    </div>
+
+    <script>
+        // स्पार्कल्स
+        const sparklesContainer = document.getElementById('sparkles-container');
+        for (let i = 0; i < 80; i++) {
+            let sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.top = `${Math.random() * 100}vh`;
+            sparkle.style.left = `${Math.random() * 100}vw`;
+            sparkle.style.animationDuration = `${Math.random() * 4 + 2}s`;
+            sparkle.style.animationDelay = `${Math.random() * 2}s`;
+            sparklesContainer.appendChild(sparkle);
+        }
+        
+        // --- नया और बदला हुआ लॉजिक ---
+        let isSenderNameVisible = false;
+        const senderContainer = document.getElementById('sender-container');
+        const whatsappButton = document.getElementById('whatsappButton');
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('by');
+
+            if (senderName && senderName.trim() !== "") {
+                const decodedName = decodeURIComponent(senderName);
+                const nameElement = document.createElement('p');
+                nameElement.className = 'sender-name';
+                nameElement.innerHTML = `प्रेषक: ${decodedName}`;
+                senderContainer.appendChild(nameElement);
+                
+                // शुरू में शेयर बटन छिपा दें
+                whatsappButton.style.display = 'none';
+                isSenderNameVisible = true;
+            }
+        };
+
+        // यह फंक्शन तब चलेगा जब कोई नाम वाले बॉक्स पर क्लिक करेगा
+        function prepareForNewSender() {
+            // यह सिर्फ एक बार ही चलना चाहिए
+            if (!isSenderNameVisible) return;
+
+            // पुराने भेजने वाले का नाम हटा दें
+            senderContainer.style.display = 'none';
+            // शेयर बटन दिखा दें
+            whatsappButton.style.display = 'inline-block';
+            
+            isSenderNameVisible = false; // ताकि यह दोबारा न चले
+        }
+
+        // व्हाट्सएप पर शेयर करने वाला फंक्शन
+        function shareOnWhatsApp() {
+            let name = document.getElementById('nameInput').value.trim();
+            if (name === "") {
+                alert("कृपया अपना नाम लिखें!");
+                return;
+            }
+            const message = "श्री कृष्ण जन्माष्टमी की हार्दिक शुभकामनाएँ 🩵✨";
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?by=${encodeURIComponent(name)}`;
+            const whatsappText = `${message}\n\n${shareUrl}`;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappText)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // गाना चलाने वाला लॉजिक
+        const audio = document.getElementById('background-music');
+        let hasInteracted = false;
+        function playMusicOnFirstInteraction() {
+            if (hasInteracted) return;
+            hasInteracted = true;
+            audio.play().catch(e => console.error("Audio play failed:", e));
+        }
+        window.addEventListener('click', playMusicOnFirstInteraction, { once: true });
+        window.addEventListener('scroll', playMusicOnFirstInteraction, { once: true });
+        window.addEventListener('touchstart', playMusicOnFirstInteraction, { once: true });
+    </script>
+
+</body>
+</html>
